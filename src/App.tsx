@@ -16,6 +16,7 @@ import History from "./pages/History";
 import MasterPrompts from "./pages/MasterPrompts";
 import ContextEngineer from "./pages/ContextEngineer";
 import NotFound from "./pages/NotFound";
+import { PremiumGate } from "@/components/PremiumGate";
 
 const queryClient = new QueryClient();
 
@@ -32,12 +33,12 @@ const App = () => (
             <Route path="/library" element={<Library />} />
             <Route path="/templates" element={<Templates />} />
             <Route path="/knowledge" element={<Knowledge />} />
-            <Route path="/workflows" element={<Workflows />} />
-            <Route path="/sandbox" element={<Sandbox />} />
+            <Route path="/workflows" element={<PremiumGate feature="Workflows"><Workflows /></PremiumGate>} />
+            <Route path="/sandbox" element={<PremiumGate feature="Testing Sandbox"><Sandbox /></PremiumGate>} />
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/history" element={<History />} />
-            <Route path="/master-prompts" element={<MasterPrompts />} />
-            <Route path="/context-engineer" element={<ContextEngineer />} />
+            <Route path="/master-prompts" element={<PremiumGate feature="Master Prompts"><MasterPrompts /></PremiumGate>} />
+            <Route path="/context-engineer" element={<PremiumGate feature="Context Engineer"><ContextEngineer /></PremiumGate>} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
