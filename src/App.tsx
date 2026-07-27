@@ -15,6 +15,7 @@ import Auth from "./pages/Auth";
 import History from "./pages/History";
 import MasterPrompts from "./pages/MasterPrompts";
 import ContextEngineer from "./pages/ContextEngineer";
+import OAuthConsent from "./pages/OAuthConsent";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/auth" element={<Auth />} />
+          <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/library" element={<Library />} />
